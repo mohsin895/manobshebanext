@@ -5,6 +5,7 @@ import './globals.css'
 import { LanguageProvider } from './context/LanguageContext'
 import { SchoolSettingProvider } from './context/SchoolSettingContext'
 import { MobileNavBar } from '@/components/MobileNavBar'
+import VisitorTracker from '@/components/VisitorTracker'
 
 const notoSerifBengali = Noto_Serif_Bengali({
   subsets: ['bengali'],
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className=' antialiased'>
         <LanguageProvider>
           <SchoolSettingProvider>
+            <VisitorTracker />
             {children}
             <MobileNavBar />
           </SchoolSettingProvider>
