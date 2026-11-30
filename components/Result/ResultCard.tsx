@@ -11,6 +11,10 @@ export type ScholarshipResult = {
   rollNumber: string
   obtainedMarks: string
   treePlantingMarks?: string | null
+  totalMarks?: string | null
+  grade?: string | null
+  gradeCode?: string | null
+  scholarshipStatus?: string | null
   institutionName: string
   orgName: string
   year: string
@@ -20,9 +24,10 @@ type InfoItemProps = {
   icon: React.ReactNode
   label: string
   value: string
+  valueClassName?: string
 }
 
-function InfoItem({ icon, label, value }: InfoItemProps) {
+function InfoItem({ icon, label, value, valueClassName = 'text-[#0C447C]' }: InfoItemProps) {
   return (
     <div
       className='
@@ -69,21 +74,7 @@ function InfoItem({ icon, label, value }: InfoItemProps) {
           {label}
         </p>
 
-        <p
-          className='
-    mt-1
-    font-bn
-    font-medium
-    text-[20px]
-
-    tracking-[0]
-    align-middle
-    text-[#0C447C]
-    truncate
-  '
-        >
-          {value}
-        </p>
+        <p className={`mt-1 font-bn font-medium text-[20px] tracking-[0] align-middle truncate ${valueClassName}`}>{value}</p>
       </div>
     </div>
   )
@@ -186,6 +177,21 @@ export function ResultCard({ result }: { result: ScholarshipResult }) {
         <InfoItem icon={<Image src='/result6.svg' alt='marks' width={42} height={42} />} label='প্রাপ্ত নম্বর' value={result.obtainedMarks} />
 
         {result.treePlantingMarks != null && <InfoItem icon={<Image src='/result6.svg' alt='tree planting marks' width={42} height={42} />} label='বৃক্ষরোপণ নম্বর' value={result.treePlantingMarks} />}
+
+        {result.treePlantingMarks != null && result.totalMarks != null && (
+          <InfoItem icon={<Image src='/result6.svg' alt='total marks' width={42} height={42} />} label='মোট নম্বর' value={result.totalMarks} valueClassName='text-[#16A34A]' />
+        )}
+
+        {result.grade && result.grade !== '-' && <InfoItem icon={<Image src='/result4.svg' alt='grade' width={42} height={42} />} label='গ্রেড' value={result.grade} />}
+
+        {result.scholarshipStatus && result.scholarshipStatus !== '-' && (
+          <InfoItem
+            icon={<Image src='/result6.svg' alt='scholarship status' width={42} height={42} />}
+            label='বৃত্তির অবস্থা'
+            value={result.scholarshipStatus}
+            valueClassName={result.scholarshipStatus === 'বৃত্তিপ্রাপ্ত' ? 'text-[#16A34A]' : 'text-[#FE4711]'}
+          />
+        )}
       </div>
 
       <div className='mt-3 px-10'>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { useLanguage } from '@/app/context/LanguageContext'
+import { useMeritoriousYear } from './YearContext'
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? ''
 
@@ -93,10 +94,13 @@ export function MeritoriousStudentHero() {
   const { t } = useLanguage()
   const isBn = t('hero.title') === 'আপনার স্বপ্নের পথে এগিয়ে যান'
 
+  const { year } = useMeritoriousYear()
   const [stats, setStats] = useState<Stats>({ talentPool: 0, generalGrade: 0, totalAwarded: 0 })
 
+  // সাল বদলালে পরিসংখ্যানও সেই সালের হিসেবে আসবে। সাল ঠিক হওয়ার আগে অপেক্ষা করা হয়
   useEffect(() => {
-    fetch(`${API_BASE_URL}/meritorious-students/stats`, { headers: { Accept: 'application/json' } })
+    if (!year) return
+    fetch(`${API_BASE_URL}/meritorious-students/stats?year=${year}`, { headers: { Accept: 'application/json' } })
       .then(res => (res.ok ? res.json() : null))
       .then(json => {
         if (json) setStats(json)
@@ -104,7 +108,7 @@ export function MeritoriousStudentHero() {
       .catch(() => {
         // keep zeros on failure rather than breaking the page
       })
-  }, [])
+  }, [year])
 
   return (
     <section className='p-1 mt-[65px]  md:mt-[115px] '>
@@ -153,7 +157,8 @@ export function MeritoriousStudentHero() {
               </div>
               {/* Title */}
               <h1 className='font-bn text-[24px] font-normal leading-[32px] text-[#FF6B35] md:text-[48px] md:leading-[64px]'>
-                {isBn ? 'কৃতি শিক্ষার্থী' : 'Meritorious Students'}-{isBn ? '২০২৫' : '2025'}
+                {isBn ? 'কৃতি শিক্ষার্থী' : 'Meritorious Students'}
+                {year ? `-${isBn ? toBnDigits(year) : year}` : ''}
               </h1>{' '}
               {/* Stats */}
               <div className='mt-auto mb-0 w-full'>
