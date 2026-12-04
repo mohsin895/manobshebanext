@@ -174,7 +174,7 @@ export function ResultCard({ result }: { result: ScholarshipResult }) {
 
         <InfoItem icon={<Image src='/result5.svg' alt='roll' width={42} height={42} />} label='রোল নম্বর' value={result.rollNumber} />
 
-        <InfoItem icon={<Image src='/result6.svg' alt='marks' width={42} height={42} />} label='প্রাপ্ত নম্বর' value={result.obtainedMarks} />
+        <InfoItem icon={<Image src='/result6.svg' alt='marks' width={42} height={42} />} label='MCQ নম্বর' value={result.obtainedMarks} />
 
         {result.treePlantingMarks != null && <InfoItem icon={<Image src='/result6.svg' alt='tree planting marks' width={42} height={42} />} label='বৃক্ষরোপণ নম্বর' value={result.treePlantingMarks} />}
 

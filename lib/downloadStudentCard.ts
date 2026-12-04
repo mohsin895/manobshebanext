@@ -192,7 +192,7 @@ export async function downloadStudentCard(student: StudentCardData) {
   const badges: [HTMLImageElement | null, string, string][] = [
     [iconPos, `মেধাস্থান-${student.meritPosition}`, '#4A4DE1'],
     [iconCat, categoryLabel, '#FE4711'],
-    [iconMarks, `প্রাপ্ত নম্বর: ${student.marks}`, '#4A4DE1'],
+    [iconMarks, `MCQ নম্বর: ${student.marks}`, '#4A4DE1'],
   ]
   badges.forEach(([icon, label, color], i) => {
     const colX = PAD + 12 + i * colW

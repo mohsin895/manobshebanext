@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/app/context/LanguageContext'
-import { Target, UsersRound, Settings2, Wallet } from 'lucide-react'
 
 type TabId = 'constitution' | 'founders' | 'advisory' | 'executive' | 'members'
 
@@ -16,7 +15,7 @@ const tabs: { id: TabId; label: string }[] = [
 
 type FeatureCard = {
   id: string
-  icon: React.ElementType
+  image: string
   title: string
   description: string
 }
@@ -24,25 +23,25 @@ type FeatureCard = {
 const featureCards: FeatureCard[] = [
   {
     id: 'f1',
-    icon: Target,
+    image: '/constitution1.svg',
     title: 'উদ্দেশ্য ও লক্ষ্য',
     description: 'সমাজের সুবিধাবঞ্চিত মানুষের পাশে দাঁড়িয়ে শিক্ষা, স্বাস্থ্য ও পরিবেশ উন্নয়নে টেকসই কার্যক্রম পরিচালনা করা এই সংগঠনের মূল লক্ষ্য।',
   },
   {
     id: 'f2',
-    icon: UsersRound,
+    image: '/constitution2.svg',
     title: 'সদস্যপদ ও দায়িত্ব',
     description: 'সাধারণ সদস্য থেকে শুরু করে উপদেষ্টা ও কার্যনির্বাহী সদস্য পর্যন্ত প্রতিটি স্তরের দায়িত্ব ও অধিকার সুনির্দিষ্টভাবে নির্ধারিত।',
   },
   {
     id: 'f3',
-    icon: Settings2,
+    image: '/constitution3.svg',
     title: 'পরিচালনব্যবস্থা',
     description: 'সাধারণ সভা, কার্যনির্বাহী কমিটি ও উপদেষ্টা পরিষদের সমন্বয়ে সংগঠনের সকল সিদ্ধান্ত স্বচ্ছ ও গণতান্ত্রিক প্রক্রিয়ায় গৃহীত হয়।',
   },
   {
     id: 'f4',
-    icon: Wallet,
+    image: '/constitution4.svg',
     title: 'আর্থিক ব্যবস্থাপনা',
     description: 'অনুদান, চাঁদা ও অন্যান্য উৎস থেকে প্রাপ্ত অর্থ নিরীক্ষিত হিসাব ও বার্ষিক প্রতিবেদনের মাধ্যমে স্বচ্ছভাবে ব্যবহৃত হয়।',
   },
@@ -326,12 +325,9 @@ export function Details() {
 
             <div className='mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
               {featureCards.map(card => {
-                const Icon = card.icon
                 return (
                   <div key={card.id} className='flex flex-col items-start gap-3 rounded-2xl border border-[#FFEBE5] bg-white p-5 text-left'>
-                    <span className='flex h-9 w-9 items-center justify-center rounded-full bg-orange-500 text-white'>
-                      <Icon className='h-4.5 w-4.5' />
-                    </span>
+                    <img src={card.image} alt={card.title} className='h-9 w-9 object-contain' />
                     <h3 className='font-bn text-[16px] font-bold leading-normal text-[#263238] md:text-[18px]'>{card.title}</h3>
                     <p className='font-bn text-[13px] font-medium leading-[18px] text-[#545959] md:text-[14px] md:leading-[150%] md:text-[#263238]'>{card.description}</p>
                   </div>

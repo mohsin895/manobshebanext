@@ -219,7 +219,7 @@ function StudentCard({ student }: { student: MeritoriousStudent }) {
 
         <div className='w-px self-stretch bg-[#E5E7EB]' />
 
-        <InfoBadge icon='/s1.svg' label={`প্রাপ্ত নম্বর: ${student.marks}`} />
+        <InfoBadge icon='/s1.svg' label={`MCQ নম্বর: ${student.marks}`} />
       </div>
 
       {/* Name */}
